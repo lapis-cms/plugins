@@ -1,0 +1,10 @@
+{
+    "package": "lapis/map",
+    "title": "Map",
+    "category": "content",
+    "summary": "A map block for OpenStreetMap, Google Maps and Mapbox, with links to Apple and Google Maps.",
+    "extends": ["block", "settings", "component", "events"],
+    "repository": "https://github.com/lapis-cms/map-plugin",
+    "docs": "https://github.com/lapis-cms/map-plugin#readme",
+    "keywords": ["map", "openstreetmap", "google maps", "mapbox"]
+}

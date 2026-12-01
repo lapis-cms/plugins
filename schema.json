@@ -1,0 +1,75 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Lapis CMS Plugin Manifest",
+    "type": "object",
+    "required": ["package", "title", "category", "summary"],
+    "additionalProperties": false,
+    "properties": {
+        "package": {
+            "type": "string",
+            "description": "Packagist package name (vendor/name).",
+            "pattern": "^[a-z0-9]([_.-]?[a-z0-9]+)*/[a-z0-9](([_.]|-{1,2})?[a-z0-9]+)*$"
+        },
+        "title": {
+            "type": "string",
+            "description": "Human-readable plugin title.",
+            "minLength": 2,
+            "maxLength": 60
+        },
+        "category": {
+            "type": "string",
+            "enum": ["content", "seo", "privacy", "frontend", "editor", "integrations"]
+        },
+        "summary": {
+            "type": "string",
+            "description": "Short one-sentence description shown in the directory.",
+            "minLength": 10,
+            "maxLength": 200
+        },
+        "extends": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "enum": [
+                    "block",
+                    "panel",
+                    "settings",
+                    "table",
+                    "page",
+                    "component",
+                    "middleware",
+                    "editor",
+                    "events",
+                    "command",
+                    "page-type"
+                ]
+            }
+        },
+        "repository": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+        },
+        "docs": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+        },
+        "demo": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+        },
+        "keywords": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 8,
+            "items": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 32
+            }
+        }
+    }
+}

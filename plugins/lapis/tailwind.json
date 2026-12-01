@@ -1,0 +1,10 @@
+{
+    "package": "lapis/tailwind",
+    "title": "Tailwind CSS",
+    "category": "frontend",
+    "summary": "Builds Tailwind CSS with the standalone CLI on ./lapis tailwind:build and deploy, no Node.js.",
+    "extends": ["command", "events"],
+    "repository": "https://github.com/lapis-cms/tailwind-plugin",
+    "docs": "https://github.com/lapis-cms/tailwind-plugin#readme",
+    "keywords": ["tailwind", "tailwindcss", "css"]
+}

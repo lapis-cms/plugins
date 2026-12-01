@@ -1,0 +1,35 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+
+      - name: Validate plugin manifests
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            CHANGED=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'plugins/*/*.json')
+            if [ -n "$CHANGED" ]; then
+              echo "$CHANGED" | xargs php bin/validate.php --packagist
+            else
+              php bin/validate.php
+            fi
+          else
+            php bin/validate.php
+          fi
+
+      - name: Test offline registry build
+        run: php bin/build.php --offline

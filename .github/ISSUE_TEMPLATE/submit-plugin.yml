@@ -1,0 +1,97 @@
+name: Submit a plugin
+description: Submit a Composer plugin for Lapis CMS to the plugin directory.
+title: "[Plugin]: "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your plugin must be published on [Packagist](https://packagist.org/) and require `lapis/cms` in its `composer.json`.
+        Submitting this form automatically validates the package against Packagist and opens a pull request.
+
+  - type: input
+    id: package
+    attributes:
+      label: Packagist package
+      description: The Composer package name (`vendor/name`) on Packagist.
+      placeholder: acme/lapis-forms
+    validations:
+      required: true
+
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Short human-readable title (2–60 characters).
+      placeholder: Forms
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - content
+        - seo
+        - privacy
+        - frontend
+        - editor
+        - integrations
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One short sentence explaining what the plugin adds (10–200 characters).
+      placeholder: A contact form block with spam protection and CSV export.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: extends
+    attributes:
+      label: Extension points
+      description: Which Lapis extension points does the plugin use?
+      options:
+        - label: block
+        - label: panel
+        - label: settings
+        - label: table
+        - label: page
+        - label: component
+        - label: middleware
+        - label: editor
+        - label: events
+        - label: command
+        - label: page-type
+
+  - type: input
+    id: docs
+    attributes:
+      label: Documentation URL
+      description: Optional HTTPS link to the README or documentation page.
+      placeholder: https://github.com/acme/lapis-forms#readme
+
+  - type: input
+    id: repository
+    attributes:
+      label: Repository URL
+      description: Optional HTTPS link to the source repository (if omitted, Packagist's repository is used).
+      placeholder: https://github.com/acme/lapis-forms
+
+  - type: input
+    id: demo
+    attributes:
+      label: Demo URL
+      description: Optional HTTPS link to a live demo.
+      placeholder: https://demo.example.com
+
+  - type: input
+    id: keywords
+    attributes:
+      label: Keywords
+      description: Optional comma-separated keywords (up to 8, 2–32 chars each).
+      placeholder: forms, contact, spam protection

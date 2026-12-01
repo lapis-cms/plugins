@@ -1,0 +1,10 @@
+{
+    "package": "lapis/search",
+    "title": "Search",
+    "category": "seo",
+    "summary": "A /search page and an <x-search /> component over the published pages.",
+    "extends": ["page", "component"],
+    "repository": "https://github.com/lapis-cms/search-plugin",
+    "docs": "https://github.com/lapis-cms/search-plugin#readme",
+    "keywords": ["search", "full-text"]
+}

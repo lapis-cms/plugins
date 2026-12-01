@@ -1,0 +1,160 @@
+name: Submit plugin from issue
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  submit:
+    if: contains(github.event.issue.labels.*.name, 'plugin-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+
+      - name: Parse issue and validate plugin
+        id: parse
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          php <<'PHP'
+          <?php
+          declare(strict_types=1);
+
+          $body = (string) getenv('ISSUE_BODY');
+          $sections = [];
+          $parts = preg_split('/^###\s+(.+?)\s*$/m', $body, -1, PREG_SPLIT_DELIM_CAPTURE);
+
+          if (is_array($parts)) {
+              for ($i = 1; $i < count($parts); $i += 2) {
+                  $label = trim($parts[$i]);
+                  $value = trim($parts[$i + 1] ?? '');
+                  if ($value === '_No response_') {
+                      $value = '';
+                  }
+                  $sections[$label] = $value;
+              }
+          }
+
+          $package = strtolower(trim($sections['Packagist package'] ?? ''));
+          $title = trim($sections['Title'] ?? '');
+          $category = trim($sections['Category'] ?? '');
+          $summary = trim((string) preg_replace('/\s+/', ' ', $sections['Summary'] ?? ''));
+
+          $extends = [];
+          if (($sections['Extension points'] ?? '') !== '') {
+              foreach (explode("\n", $sections['Extension points']) as $line) {
+                  if (preg_match('/^-\s*\[[xX]\]\s*(.+)$/', trim($line), $m) === 1) {
+                      $extends[] = trim($m[1]);
+                  }
+              }
+          }
+
+          $manifest = [
+              'package' => $package,
+              'title' => $title,
+              'category' => $category,
+              'summary' => $summary,
+          ];
+
+          if ($extends !== []) {
+              $manifest['extends'] = $extends;
+          }
+
+          foreach (['Repository URL' => 'repository', 'Documentation URL' => 'docs', 'Demo URL' => 'demo'] as $label => $key) {
+              $val = trim($sections[$label] ?? '');
+              if ($val !== '') {
+                  $manifest[$key] = $val;
+              }
+          }
+
+          $rawKeywords = trim($sections['Keywords'] ?? '');
+          if ($rawKeywords !== '') {
+              $keywords = array_values(array_filter(array_map('trim', explode(',', $rawKeywords)), static fn (string $k): bool => $k !== ''));
+              if ($keywords !== []) {
+                  $manifest['keywords'] = $keywords;
+              }
+          }
+
+          if (preg_match('/^[a-z0-9]([_.-]?[a-z0-9]+)*\/[a-z0-9](([_.]|-{1,2})?[a-z0-9]+)*$/', $package) !== 1) {
+              file_put_contents('validation_errors.txt', "Invalid Packagist package name: {$package}\n");
+              exit(0);
+          }
+
+          $target = "plugins/{$package}.json";
+          if (file_exists($target)) {
+              file_put_contents('validation_errors.txt', "Plugin {$package} is already listed in {$target}.\n");
+              exit(0);
+          }
+
+          $dir = dirname($target);
+          if (! is_dir($dir)) {
+              mkdir($dir, 0775, true);
+          }
+
+          file_put_contents($target, json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
+
+          $cmd = 'php bin/validate.php --packagist ' . escapeshellarg($target) . ' 2>&1';
+          exec($cmd, $output, $code);
+          if ($code !== 0) {
+              unlink($target);
+              file_put_contents('validation_errors.txt', implode("\n", $output) . "\n");
+              exit(0);
+          }
+
+          file_put_contents('target_file.txt', $target);
+          file_put_contents('target_package.txt', $package);
+          PHP
+
+          if [ -f validation_errors.txt ]; then
+            echo "valid=false" >> "$GITHUB_OUTPUT"
+          elif [ -f target_file.txt ]; then
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+            echo "file=$(cat target_file.txt)" >> "$GITHUB_OUTPUT"
+            echo "package=$(cat target_package.txt)" >> "$GITHUB_OUTPUT"
+          else
+            echo "valid=false" >> "$GITHUB_OUTPUT"
+            echo "Could not parse submission." > validation_errors.txt
+          fi
+
+      - name: Comment validation errors on issue
+        if: steps.parse.outputs.valid != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          BODY=$(printf 'Validation failed:\n\n```\n%s\n```\n\nPlease verify the Packagist package name and `composer.json` (`lapis/cms` dependency), then open a new submission or pull request.' "$(cat validation_errors.txt)")
+          gh issue comment "$ISSUE_NUMBER" --body "$BODY"
+          exit 1
+
+      - name: Create pull request
+        if: steps.parse.outputs.valid == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          PLUGIN_FILE: ${{ steps.parse.outputs.file }}
+          PLUGIN_PACKAGE: ${{ steps.parse.outputs.package }}
+        run: |
+          rm -f target_file.txt target_package.txt
+          BRANCH="submit/issue-${ISSUE_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add "$PLUGIN_FILE"
+          git commit -m "Add ${PLUGIN_PACKAGE}"
+          git push -u origin "$BRANCH"
+          PR_BODY=$(printf 'Submitted by @%s via issue #%s.\n\nCloses #%s' "$ISSUE_AUTHOR" "$ISSUE_NUMBER" "$ISSUE_NUMBER")
+          PR_URL=$(gh pr create \
+            --title "Add ${PLUGIN_PACKAGE}" \
+            --body "$PR_BODY")
+          gh issue comment "$ISSUE_NUMBER" --body "Opened pull request: ${PR_URL}"

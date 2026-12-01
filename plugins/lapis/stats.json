@@ -1,0 +1,10 @@
+{
+    "package": "lapis/stats",
+    "title": "Statistics",
+    "category": "privacy",
+    "summary": "Cookie-free visitor statistics: page views, visitors and referrers in a toolbar panel.",
+    "extends": ["page", "editor", "events"],
+    "repository": "https://github.com/lapis-cms/stats-plugin",
+    "docs": "https://github.com/lapis-cms/stats-plugin#readme",
+    "keywords": ["statistics", "analytics", "privacy"]
+}

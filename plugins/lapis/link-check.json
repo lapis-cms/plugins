@@ -1,0 +1,10 @@
+{
+    "package": "lapis/link-check",
+    "title": "Broken links",
+    "category": "seo",
+    "summary": "Checks the links editors put on pages daily, and lists broken ones in the toolbar and in doctor.",
+    "extends": ["editor", "command", "events"],
+    "repository": "https://github.com/lapis-cms/link-check-plugin",
+    "docs": "https://github.com/lapis-cms/link-check-plugin#readme",
+    "keywords": ["broken links", "link checker", "seo"]
+}

@@ -1,0 +1,10 @@
+{
+    "package": "lapis/opening-hours",
+    "title": "Opening hours",
+    "category": "content",
+    "summary": "An opening hours block type, closed days table, toolbar panel and schema.org JSON-LD.",
+    "extends": ["block", "panel", "table", "settings", "middleware", "events"],
+    "repository": "https://github.com/lapis-cms/opening-hours-plugin",
+    "docs": "https://github.com/lapis-cms/opening-hours-plugin#readme",
+    "keywords": ["opening hours", "schedule", "schema.org"]
+}
