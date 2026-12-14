@@ -185,9 +185,9 @@ function validateManifest(string $file, string $root): array
 /**
  * @return array{status: int, data: ?array<string, mixed>, error: ?string}
  */
-function fetchPackagist(string $package): array
+function fetchPackagist(string $package, bool $bustCache = false): array
 {
-    $url = "https://packagist.org/packages/{$package}.json";
+    $url = "https://packagist.org/packages/{$package}.json" . ($bustCache ? '?_=' . time() : '');
     $context = stream_context_create([
         'http' => [
             'method' => 'GET',
@@ -223,6 +223,11 @@ function fetchPackagist(string $package): array
 
     if (! is_array($decoded)) {
         return ['status' => $status, 'data' => null, 'error' => "Unexpected Packagist payload for {$package}"];
+    }
+
+    $versions = is_array($decoded['package']['versions'] ?? null) ? $decoded['package']['versions'] : [];
+    if (! $bustCache && $versions === []) {
+        return fetchPackagist($package, true);
     }
 
     return ['status' => $status, 'data' => $decoded, 'error' => null];
