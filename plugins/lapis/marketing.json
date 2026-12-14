@@ -1,0 +1,10 @@
+{
+    "package": "lapis/marketing",
+    "title": "Marketing",
+    "category": "integrations",
+    "summary": "GA4, GTM, Google Ads, ad pixels, privacy-first analytics, domain verifications and form conversion tracking with Consent Mode v2.",
+    "extends": ["settings", "panel", "events"],
+    "repository": "https://github.com/lapis-cms/marketing-plugin",
+    "docs": "https://github.com/lapis-cms/marketing-plugin#readme",
+    "keywords": ["marketing", "analytics", "ga4", "gtm", "pixel", "ads", "consent-mode"]
+}
