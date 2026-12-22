@@ -1,0 +1,10 @@
+{
+    "package": "lapis/newsletter",
+    "title": "Newsletter",
+    "category": "integrations",
+    "summary": "Drop-in newsletter signup component with honeypot and rate limiting, Brevo and Mailchimp sync, opt-in form sync, and CLI tools.",
+    "extends": ["component", "page", "editor", "events", "command"],
+    "repository": "https://github.com/lapis-cms/newsletter-plugin",
+    "docs": "https://github.com/lapis-cms/newsletter-plugin#readme",
+    "keywords": ["newsletter", "email", "brevo", "mailchimp", "subscribe"]
+}

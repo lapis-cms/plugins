@@ -1,0 +1,10 @@
+{
+    "package": "lapis/ai-assistant",
+    "title": "AI Assistant",
+    "category": "editor",
+    "summary": "Writing assistant in the editor toolbar: rewrites copy in six tones, drafts SEO meta descriptions, and suggests accessible image alt text.",
+    "extends": ["editor", "events"],
+    "repository": "https://github.com/lapis-cms/ai-assistant-plugin",
+    "docs": "https://github.com/lapis-cms/ai-assistant-plugin#readme",
+    "keywords": ["ai", "copywriting", "seo", "alt-text", "openai", "anthropic"]
+}

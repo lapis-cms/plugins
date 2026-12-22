@@ -1,0 +1,10 @@
+{
+    "package": "lapis/ab-test",
+    "title": "A/B Testing",
+    "category": "content",
+    "summary": "Cookie-based A/B experiments with an x-ab component, page cache bypass while running, conversion tracking, and statistical significance.",
+    "extends": ["component", "page", "middleware", "editor", "events"],
+    "repository": "https://github.com/lapis-cms/ab-test-plugin",
+    "docs": "https://github.com/lapis-cms/ab-test-plugin#readme",
+    "keywords": ["ab-testing", "experiments", "conversion", "cro", "analytics"]
+}
