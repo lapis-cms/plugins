@@ -2,7 +2,7 @@
     "package": "lapis/cookie-consent",
     "title": "Cookie consent",
     "category": "privacy",
-    "summary": "One accept-or-decline banner, scripts that wait for consent, and a list of the cookies in use.",
+    "summary": "Let visitors accept or decline cookies, review the services you use and change their choice later.",
     "extends": ["settings", "component", "events"],
     "repository": "https://github.com/lapis-cms/cookie-consent-plugin",
     "docs": "https://github.com/lapis-cms/cookie-consent-plugin#readme",

@@ -2,7 +2,7 @@
     "package": "lapis/tailwind",
     "title": "Tailwind CSS",
     "category": "frontend",
-    "summary": "Builds Tailwind CSS with the standalone CLI on ./lapis tailwind:build and deploy, no Node.js.",
+    "summary": "Build Tailwind CSS without Node.js. Run the build yourself or let it run during deployment.",
     "extends": ["command", "events"],
     "repository": "https://github.com/lapis-cms/tailwind-plugin",
     "docs": "https://github.com/lapis-cms/tailwind-plugin#readme",

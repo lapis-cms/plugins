@@ -2,7 +2,7 @@
     "package": "lapis/link-check",
     "title": "Broken links",
     "category": "seo",
-    "summary": "Checks the links editors put on pages daily, and lists broken ones in the toolbar and in doctor.",
+    "summary": "Check links daily. Find broken links and the pages that contain them in the toolbar or the doctor report.",
     "extends": ["editor", "command", "events"],
     "repository": "https://github.com/lapis-cms/link-check-plugin",
     "docs": "https://github.com/lapis-cms/link-check-plugin#readme",

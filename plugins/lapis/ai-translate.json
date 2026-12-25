@@ -2,7 +2,7 @@
     "package": "lapis/ai-translate",
     "title": "AI Translate",
     "category": "editor",
-    "summary": "Translates pages into unpublished drafts in any configured locale using DeepL or an OpenAI-compatible LLM, from the editor or CLI.",
+    "summary": "Translate a page with DeepL or an OpenAI-compatible model. Review the draft before publishing.",
     "extends": ["editor", "command", "events"],
     "repository": "https://github.com/lapis-cms/ai-translate-plugin",
     "docs": "https://github.com/lapis-cms/ai-translate-plugin#readme",

@@ -2,7 +2,7 @@
     "package": "lapis/agency-dashboard",
     "title": "Agency Dashboard",
     "category": "integrations",
-    "summary": "Monitors multiple Lapis CMS sites from one dashboard: 5-minute /up health checks, uptime percentages, versions, backups, and webhook alerts.",
+    "summary": "Check uptime, response times, versions and backups across your client sites. Get alerts when a site goes down or recovers.",
     "extends": ["component", "editor", "events", "command"],
     "repository": "https://github.com/lapis-cms/agency-dashboard",
     "docs": "https://github.com/lapis-cms/agency-dashboard#readme",

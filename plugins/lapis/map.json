@@ -2,7 +2,7 @@
     "package": "lapis/map",
     "title": "Map",
     "category": "content",
-    "summary": "A map block for OpenStreetMap, Google Maps and Mapbox, with links to Apple and Google Maps.",
+    "summary": "Add an editable map with OpenStreetMap, Google Maps or Mapbox. Visitors can open directions on their phones.",
     "extends": ["block", "settings", "component", "events"],
     "repository": "https://github.com/lapis-cms/map-plugin",
     "docs": "https://github.com/lapis-cms/map-plugin#readme",

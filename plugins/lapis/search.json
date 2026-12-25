@@ -2,7 +2,7 @@
     "package": "lapis/search",
     "title": "Search",
     "category": "seo",
-    "summary": "A /search page and an <x-search /> component over the published pages.",
+    "summary": "Let visitors search published pages at /search or add a search form to your own template.",
     "extends": ["page", "component"],
     "repository": "https://github.com/lapis-cms/search-plugin",
     "docs": "https://github.com/lapis-cms/search-plugin#readme",

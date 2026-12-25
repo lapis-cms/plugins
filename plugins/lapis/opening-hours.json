@@ -2,7 +2,7 @@
     "package": "lapis/opening-hours",
     "title": "Opening hours",
     "category": "content",
-    "summary": "An opening hours block type, closed days table, toolbar panel and schema.org JSON-LD.",
+    "summary": "Edit weekly opening hours and list closure dates. Share the hours with search engines.",
     "extends": ["block", "panel", "table", "settings", "middleware", "events"],
     "repository": "https://github.com/lapis-cms/opening-hours-plugin",
     "docs": "https://github.com/lapis-cms/opening-hours-plugin#readme",

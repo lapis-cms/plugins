@@ -2,7 +2,9 @@
 
 The community and official plugin directory for [Lapis CMS](https://lapis-cms.dev).
 
-Each plugin has a single manifest at `plugins/<vendor>/<package>.json`. Every push to `main` and a daily scheduled job enrich the manifests with live version, compatibility, license, and download counts from Packagist and publish the combined feed:
+To list a plugin, [submit a form or open a pull request](#submitting-a-plugin). Each plugin has one file at `plugins/<vendor>/<package>.json`.
+
+The registry checks Packagist daily and after each push to `main`. It publishes the version, compatibility, license and download count for each package here:
 
 - **Directory:** https://lapis-cms.dev/plugins
 - **Feed:** https://lapis-cms.github.io/plugins/registry.json
